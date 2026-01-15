@@ -129,9 +129,10 @@ session.connect(function(err, result) {
       this.emit(Constants.EVENT_SESSION_START_CONNECT);
     }
     this.connectAttempts--;
+    const refreshToken = isReconnect ? this.refreshToken : '';
     this.doConnect()
       .then(() => {
-        return this.doLogon();
+        return this.doLogon(refreshToken);
       })
       .then((result) => {
         if (typeof userCallback === 'function') {
